@@ -1,0 +1,6 @@
+# Clean URL redirects (Netlify)
+# Every page stays reachable directly at its .html URL as well.
+/about     /about.html     301
+/projects  /projects.html  301
+/interests /interests.html 301
+/contact   /contact.html   301

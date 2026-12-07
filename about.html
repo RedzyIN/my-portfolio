@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="canonical" href="https://your-domain.example/about.html" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <link rel="icon" href="./images/rocket.webp" type="image/webp" />
+    <title>System Specs | redzy.</title>
+    <meta
+      name="description"
+      content="Profile and technical specifications of Redzy — Software Engineer and Computer Engineering student at Universitas Negeri Makassar, Engineering Department."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://your-domain.example/about.html" />
+    <meta
+      property="og:title"
+      content="About | Software Engineer &amp; Computer Engineering Student"
+    />
+    <meta
+      property="og:description"
+      content="Personal information, education and technical skills of a Software Engineer studying Computer Engineering at Universitas Negeri Makassar."
+    />
+    <meta
+      property="og:image"
+      content="https://your-domain.example/images/rocket.webp"
+    />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="About | Software Engineer &amp; Computer Engineering Student"
+    />
+    <meta
+      name="twitter:description"
+      content="Personal information, education and technical skills of a Software Engineer studying Computer Engineering at Universitas Negeri Makassar."
+    />
+    <meta name="author" content="FAATIH ALFAREDZY IANSYAH NUSI" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/proj-style.css" />
+    <link rel="stylesheet" href="./css/archive.css" />
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "name": "About - redzy Portfolio",
+        "url": "https://your-domain.example/about.html",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "FAATIH ALFAREDZY IANSYAH NUSI",
+          "jobTitle": "Software Engineer",
+          "description": "Computer Engineering student at Universitas Negeri Makassar with an interest in software engineering and application development.",
+          "affiliation": {
+            "@type": "EducationalOrganization",
+            "name": "Universitas Negeri Makassar"
+          },
+          "knowsAbout": [
+            "JavaScript",
+            "Java",
+            "Python",
+            "PHP",
+            "Dart",
+            "C++",
+            "Flask",
+            "Laravel",
+            "Flutter",
+            "MySQL",
+            "SQLite",
+            "HTML",
+            "CSS"
+          ]
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <section class="header">
+      <nav
+        class="navbar navbar-expand-lg fixed-top"
+        role="navigation"
+        aria-label="Main navigation"
+      >
+        <div class="container">
+          <a
+            class="navbar-brand"
+            href="./index.html"
+            aria-label="Home - redzy portfolio"
+            >redzy<span class="brand-dot" aria-hidden="true">.</span></a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navMenu"
+          >
+            <ul class="navbar-nav" role="list">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="./about.html"
+                  aria-current="page"
+                  aria-label="About page - current"
+                  >ABOUT</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./projects.html"
+                  aria-label="Projects page"
+                  >PROJECTS</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./interests.html"
+                  aria-label="Interests page"
+                  >INTERESTS</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="./contact.html"
+                  aria-label="Contact page"
+                  >CONTACT ME</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <section class="projects-section" role="main" aria-label="About content">
+      <div class="container h-100 position-relative overflow-hidden">
+        <div class="fixed-title-row text-center">
+          <h1 class="page-title">System Specs.</h1>
+          <p class="page-subtitle">Identity, Architecture, and Logs.</p>
+        </div>
+
+        <!-- Floating Action Menu -->
+        <div class="floating-action-menu">
+          <button class="fab-toggle" aria-label="Toggle quick actions menu">
+            <span class="fab-icon">⚡</span>
+          </button>
+          <div class="fab-menu">
+            <a
+              href="https://github.com/RedzyIN"
+              class="fab-item"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in new tab)"
+            >
+              <span class="fab-icon">💻</span>
+              <span class="fab-label">GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/faatih-alfaredzy-iansyah-nusi"
+              class="fab-item"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in new tab)"
+            >
+              <span class="fab-icon">💼</span>
+              <span class="fab-label">LinkedIn</span>
+            </a>
+            <a
+              href="mailto:faatihalfaredzy@gmail.com"
+              class="fab-item"
+              aria-label="Send email"
+            >
+              <span class="fab-icon">✉️</span>
+              <span class="fab-label">Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-scroll-area about-scroll-fix">
+          <!-- IDENTITY -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="system-card identity-card">
+                <div class="row align-items-center">
+                  <div class="col-md-3 text-center">
+                    <div class="profile-frame">
+                      <span class="initials" aria-hidden="true">&lt;/&gt;</span>
+                    </div>
+                  </div>
+                  <div class="col-md-9">
+                    <div class="status-indicator">
+                      <span class="pulsing-dot"></span> SYSTEM ONLINE
+                    </div>
+                    <h2 class="identity-name">FAATIH ALFAREDZY IANSYAH NUSI</h2>
+                    <p class="identity-role">
+                      Software Engineer | Computer Engineering Student
+                    </p>
+                    <p class="identity-bio">
+                      I am a Computer Engineering student in the Department of Informatics and Computer Engineering, Faculty of Engineering, at Universitas Negeri Makassar. I have a strong interest in software engineering and application development. I continuously develop my skills in programming, web development, application development, and database management through academic learning and hands-on project experience.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PERSONAL INFORMATION -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <h4 class="section-header">>> PERSONAL INFORMATION</h4>
+            </div>
+
+            <div class="col-12">
+              <div class="system-card small-card">
+                <div class="spec-list">
+                  <div class="spec-row">
+                    <span class="spec-key">Full Name</span>
+                    <span class="spec-val">Faatih Alfaredzy Iansyah Nusi</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Role</span>
+                    <span class="spec-val">Software Engineer</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Status</span>
+                    <span class="spec-val">University Student</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">University</span>
+                    <span class="spec-val">Universitas Negeri Makassar</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Faculty</span>
+                    <span class="spec-val">Faculty of Engineering</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Department</span>
+                    <span class="spec-val"
+                      >Department of Informatics and Computer Engineering</span
+                    >
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Study Program</span>
+                    <span class="spec-val">Computer Engineering</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDUCATION -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <h4 class="section-header">>> KNOWLEDGE BASE (EDUCATION)</h4>
+            </div>
+
+            <div class="col-12">
+              <div class="system-card small-card">
+                <div
+                  class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+                >
+                  <div>
+                    <h5 class="mb-1 text-white">Computer Engineering</h5>
+                    <p class="mb-1 text-secondary" style="font-size: 0.9rem">
+                      Department of Informatics and Computer Engineering
+                    </p>
+                    <p class="mb-0 text-secondary" style="font-size: 0.9rem">
+                      Faculty of Engineering · Universitas Negeri Makassar
+                    </p>
+                  </div>
+                  <div class="text-end">
+                    <span class="badge bg-secondary">UNDERGRADUATE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SKILLS -->
+          <div class="row mb-5">
+            <div class="col-12">
+              <h4 class="section-header">>> INSTALLED MODULES (SKILLS)</h4>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="system-card small-card h-100">
+                <h5 class="card-label">PROGRAMMING LANGUAGES</h5>
+                <div class="skill-grid">
+                  <span class="skill-chip">JavaScript</span>
+                  <span class="skill-chip">Java</span>
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">PHP</span>
+                  <span class="skill-chip">Dart</span>
+                  <span class="skill-chip">C++</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="system-card small-card h-100">
+                <h5 class="card-label">FRAMEWORKS</h5>
+                <div class="skill-grid">
+                  <span class="skill-chip">Flask</span>
+                  <span class="skill-chip">Laravel</span>
+                  <span class="skill-chip">Flutter</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="system-card small-card h-100">
+                <h5 class="card-label">DATABASE &amp; QUERY</h5>
+                <div class="skill-grid">
+                  <span class="skill-chip">MySQL</span>
+                  <span class="skill-chip">SQLite</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="system-card small-card h-100">
+                <h5 class="card-label">MARKUP &amp; STYLING</h5>
+                <div class="skill-grid">
+                  <span class="skill-chip">HTML</span>
+                  <span class="skill-chip">CSS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Activity Matrix -->
+          <div class="row mb-5">
+            <div class="col-12">
+              <h4 class="section-header">>> GITHUB ACTIVITY MATRIX (2026)</h4>
+            </div>
+            <div class="col-12">
+              <div class="github-stats-container">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="github-card">
+                      <img
+                        src="https://ghchart.rshah.org/00ff00/RedzyIN"
+                        alt="GitHub Contribution Graph"
+                        class="img-fluid w-100"
+                        loading="lazy"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-disclaimer">
+      © 2026 Redzy. All rights reserved.
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./js/fab-menu.js"></script>
+    <script>
+      // Register Service Worker for offline functionality
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/service-worker.js")
+          .then((reg) =>
+            console.log("✅ Service Worker registered:", reg.scope)
+          )
+          .catch((err) =>
+            console.error("❌ Service Worker registration failed:", err)
+          );
+      }
+    </script>
+  </body>
+</html>

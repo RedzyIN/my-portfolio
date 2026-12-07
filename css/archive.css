@@ -1,0 +1,457 @@
+/* =========================================
+   ARCHIVE EXTENSIONS
+   New components only. Reuses the theme
+   tokens and base cards from style.css /
+   proj-style.css so no existing page breaks.
+   ========================================= */
+
+/* --- HOMEPAGE IDENTITY BLOCK (dictionary card) --- */
+.hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-glass-border);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+.hero-name {
+    color: var(--color-text-primary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-role {
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--color-accent-dim);
+}
+
+.hero-school {
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+/* --- INTERNAL SECTION NAVIGATION ---
+   Lives inside .fixed-title-row, which is
+   pointer-events:none on desktop. */
+.section-jump {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    pointer-events: auto;
+}
+
+.section-jump-link {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    border: 1px solid #404040;
+    border-radius: 20px;
+    padding: 6px 14px;
+    background: rgba(13, 13, 13, 0.65);
+    transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.section-jump-link:hover,
+.section-jump-link:focus-visible {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 12px rgba(0, 255, 0, 0.25);
+    outline: none;
+}
+
+/* --- ARCHIVE SECTIONS --- */
+.archive-section {
+    padding-bottom: 10px;
+}
+
+.archive-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    margin: 0 0 6px 0;
+}
+
+.archive-heading::before {
+    content: ">>";
+    color: var(--color-accent);
+    letter-spacing: 0;
+    text-shadow: 0 0 10px var(--color-accent-dim);
+}
+
+.archive-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #404040, transparent);
+}
+
+.archive-subtitle {
+    color: var(--color-text-secondary);
+    font-style: italic;
+    font-size: 0.9rem;
+    margin: 0 0 8px 0;
+}
+
+.archive-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: #737373;
+    margin: 0 0 22px 0;
+}
+
+/* Divider between Projects and Achievements */
+.archive-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 45px 0 30px 0;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: #595959;
+}
+
+.archive-divider::before,
+.archive-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right, transparent, #404040 20%, #404040 80%, transparent);
+}
+
+/* Anchor offsets: keep sections clear of the pinned glass title */
+#projects,
+#achievements {
+    scroll-margin-top: 285px;
+}
+
+@media (max-width: 991px) {
+    #projects,
+    #achievements {
+        scroll-margin-top: 110px;
+    }
+}
+
+/* Internal scroll area: smooth anchor jumps */
+.project-scroll-area {
+    scroll-behavior: smooth;
+}
+
+/* Projects page has one extra row (section nav) under the title */
+@media (min-width: 992px) {
+    .projects-page .project-scroll-area {
+        padding-top: 285px;
+    }
+}
+
+/* --- ARCHIVE CARD (extends .project-card) --- */
+.archive-card {
+    height: 100%;
+}
+
+@media (min-width: 992px) {
+    .archive-card {
+        height: 510px;
+    }
+
+    .archive-card .card-image {
+        height: 165px;
+    }
+}
+
+.archive-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 255, 0, 0.14);
+}
+
+.archive-index {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    opacity: 0.8;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+
+.archive-card .card-header-custom {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 8px;
+}
+
+.archive-card .category-badge {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.archive-card .project-year {
+    white-space: nowrap;
+}
+
+.archive-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #e0e0e0;
+    margin: 0 0 4px 0;
+    flex-shrink: 0;
+}
+
+.archive-meta-key {
+    color: #737373;
+    letter-spacing: 1px;
+}
+
+/* --- CARD LINKS (repo / demo / certificate) --- */
+.card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+
+.card-link {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--color-accent);
+    border: 1px solid rgba(0, 255, 0, 0.35);
+    background: rgba(0, 255, 0, 0.05);
+    border-radius: 4px;
+    padding: 4px 9px;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-link:hover,
+.card-link:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-bg-primary);
+    box-shadow: 0 0 12px rgba(0, 255, 0, 0.45);
+    outline: none;
+}
+
+.card-link--demo {
+    color: var(--color-terminal-prompt);
+    border-color: rgba(51, 204, 255, 0.35);
+    background: rgba(51, 204, 255, 0.05);
+}
+
+.card-link--demo:hover,
+.card-link--demo:focus-visible {
+    background: var(--color-terminal-prompt);
+    color: var(--color-bg-primary);
+    box-shadow: 0 0 12px rgba(51, 204, 255, 0.45);
+}
+
+/* --- TECHNICAL SPECIFICATION LIST (about page) --- */
+.spec-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.spec-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.spec-key {
+    color: #737373;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.spec-val {
+    color: #e0e0e0;
+    text-align: right;
+}
+
+@media (max-width: 575px) {
+    .spec-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .spec-val {
+        text-align: left;
+    }
+}
+
+/* --- GITHUB TELEMETRY PLACEHOLDER --- */
+.github-placeholder {
+    flex-direction: column;
+    gap: 8px;
+    border-style: dashed;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.github-note {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--color-accent);
+    margin: 0;
+}
+
+.github-hint {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+/* --- CONTACT FORM NOTICE --- */
+.form-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: #737373;
+    margin: 14px 0 0 0;
+}
+
+.form-note strong {
+    color: var(--color-accent);
+    font-weight: normal;
+}
+
+
+/* --- NETLIFY FORMS (contact page) --- */
+.honeypot-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.tech-input.input-error {
+    border-color: #ff3333;
+    box-shadow: 0 0 6px rgba(255, 51, 51, 0.35);
+}
+
+.tech-input.input-valid {
+    border-color: #00ff00;
+    box-shadow: 0 0 6px rgba(0, 255, 0, 0.25);
+}
+
+.field-error {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    color: #ff3333;
+    margin: 6px 0 0 0;
+}
+
+.form-message {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: left;
+    animation: archiveFadeIn 0.3s ease;
+}
+
+.form-message.success-message {
+    color: #00ff00;
+    border-color: rgba(0, 255, 0, 0.5);
+    background: rgba(0, 255, 0, 0.08);
+}
+
+.form-message.error-message {
+    color: #ff3333;
+    border-color: rgba(255, 51, 51, 0.5);
+    background: rgba(255, 51, 51, 0.08);
+}
+
+.transmit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.transmit-btn:disabled:hover {
+    background: #f2f2f2;
+    color: #0d0d0d;
+    box-shadow: none;
+}
+
+@keyframes archiveFadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- THANK YOU PAGE --- */
+.thanks-text {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.thanks-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: #737373;
+    margin-bottom: 22px;
+}
+
+.thanks-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.thanks-actions .transmit-btn {
+    display: block;
+    text-decoration: none;
+}
+
+.thanks-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+.thanks-link:hover,
+.thanks-link:focus-visible {
+    color: var(--color-accent);
+    outline: none;
+}
