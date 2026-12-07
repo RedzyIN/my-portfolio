@@ -1,53 +1,51 @@
-# yourname. | Personal Portfolio
+# Redzy. | Personal Portfolio
 
-A cyberpunk-inspired, terminal-themed portfolio built with plain HTML, CSS
-(Bootstrap 5.3.8) and vanilla JavaScript. It keeps the original visual system:
-dark background, neon green accents, glassmorphism, the boot sequence and the
-terminal command interface.
+A cyberpunk-inspired, terminal-themed personal portfolio built with HTML, CSS, Bootstrap 5.3.8, and vanilla JavaScript.
+
+This portfolio showcases my profile, technical skills, projects, achievements, interests, and contact information through an interactive terminal-inspired interface. It features a dark visual theme, neon green accents, glassmorphism elements, and a simulated boot sequence.
+
+## Live Demo
+
+**Portfolio Website:** [INSERT YOUR NETLIFY LIVE URL HERE]
+
+## Features
+
+- **Interactive Homepage:** A profile card and terminal-style command interface.
+- **About Me:** Personal profile, education, and technical skills.
+- **Project Archive:** A collection of selected projects and their descriptions.
+- **Achievement Archive:** Academic and other achievements.
+- **Interests:** Learning interests covering software engineering, web development, database systems, and cybersecurity.
+- **Contact Page:** Contact information and a message form powered by Netlify Forms.
+- **Terminal Interface:** A client-side terminal that responds to predefined commands.
+- **Responsive Design:** Layout designed to work across desktop and mobile devices.
 
 ## Pages
 
-| Page | Purpose |
+| Page | Description |
 | --- | --- |
-| `index.html` | Homepage: dictionary profile card + interactive terminal |
-| `about.html` | Profile, education and technical skills (system specs style) |
-| `projects.html` | Project Archive (`#projects`) + Achievement Archive (`#achievements`) |
-| `interests.html` | Offline modules: software engineering, web development, database systems, cybersecurity |
-| `contact.html` | Contact channels and the transmission console |
+| `index.html` | Homepage featuring a profile card and interactive terminal |
+| `about.html` | Personal profile, education, and technical skills |
+| `projects.html` | Project Archive and Achievement Archive |
+| `interests.html` | Learning interests and technical topics |
+| `contact.html` | Contact information and message form |
+| `offline.html` | Fallback page for offline access |
+| `thank-you.html` | Confirmation page after successful form submission |
 
-## Local preview
+## Tech Stack
 
-Any static server works, for example:
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Website structure |
+| CSS3 | Custom styling and visual design |
+| Bootstrap 5.3.8 | Responsive layout and UI components |
+| JavaScript | Interactive features and client-side functionality |
+| Netlify | Website hosting and deployment |
+| Netlify Forms | Contact form submission and message handling |
 
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000/index.html>.
-
-The terminal is entirely client-side: it plays the boot sequence and answers
-the local commands listed below. It does not call any AI service, so it behaves
-the same on a static server and on Netlify.
-
-## Placeholders to fill in
-
-- `[YOUR FULL NAME HERE]` — hero card, about page, metadata, structured data
-- `yourname` / `yourname.` — navbar brand, page titles, footer
-- `[YOUR EMAIL HERE]` and `mailto:your.email@example.com`
-- `[YOUR GITHUB PROFILE HERE]` / `https://github.com/your-username`
-- `[YOUR LINKEDIN PROFILE HERE]` / `https://www.linkedin.com/in/your-username`
-- `[YOUR LOCATION HERE]`
-- `https://your-domain.example` — canonical, Open Graph, sitemap, robots
-- Project and achievement cards in `projects.html` (text, links, images)
-- `images/placeholder-project.svg` and `images/placeholder-achievement.svg`
-  can be replaced by your own images (keep roughly 16:9)
-
-The contact form posts to Netlify Forms (`name="contact"`). It only delivers
-messages when the site is deployed on Netlify; see "Contact form" below.
-
-## Structure
+## Project Structure
 
 ```text
+my-portfolio/
 ├── index.html
 ├── about.html
 ├── projects.html
@@ -56,13 +54,13 @@ messages when the site is deployed on Netlify; see "Contact form" below.
 ├── offline.html
 ├── thank-you.html
 ├── css/
-│   ├── style.css          # theme tokens, navbar, terminal
-│   ├── proj-style.css     # cards, about, interests, contact
-│   └── archive.css        # new archive sections and spec lists
+│   ├── style.css
+│   ├── proj-style.css
+│   └── archive.css
 ├── js/
-│   ├── scripts.js         # boot sequence + terminal commands
-│   ├── contact-form.js    # Netlify Forms validation and submission
-│   └── fab-menu.js        # floating action menu
+│   ├── scripts.js
+│   ├── contact-form.js
+│   └── fab-menu.js
 ├── images/
 ├── _redirects
 ├── service-worker.js
@@ -71,55 +69,71 @@ messages when the site is deployed on Netlify; see "Contact form" below.
 └── robots.txt
 ```
 
-## Terminal commands
+## Terminal Commands
 
-`/help`, `/about`, `/projects`, `/interests`, `/contact`, `/clear`.
+The interactive terminal supports the following predefined commands:
 
-## Contact form (Netlify Forms)
+| Command | Function |
+| --- | --- |
+| `/help` | Displays available commands |
+| `/about` | Opens the About page |
+| `/projects` | Opens the Projects page |
+| `/interests` | Opens the Interests page |
+| `/contact` | Opens the Contact page |
+| `/clear` | Clears the terminal output |
 
-`contact.html` contains a native Netlify Form:
+The terminal operates entirely on the client side. It does not connect to an external AI service or require an API key.
 
-| Field | Field name | Validation |
-| --- | --- | --- |
-| Full Name | `name` | required, 2-80 characters |
-| Email Address | `email` | required, `type="email"`, format checked |
-| Subject | `subject` | required, 2-120 characters |
-| Message | `message` | required, 10-4000 characters |
+## Contact Form
 
-- `name="contact"`, `method="POST"`, `data-netlify="true"`
-- hidden `form-name` input with value `contact` (needed for JS submissions)
-- honeypot input `bot-field` declared with `netlify-honeypot="bot-field"`
-- `action="/thank-you.html"` is root-relative, as Netlify requires for a custom
-  success page.
-- `novalidate` is applied by `js/contact-form.js`, not in the HTML, so the
-  `required`/`type`/`minlength` rules still validate when JavaScript is off.
-- `js/contact-form.js` validates every field, disables the button while sending,
-  posts URL-encoded data to `/` and redirects to `thank-you.html` only after
-  Netlify answers with a success status. Without JavaScript the native POST
-  still works.
+The contact form is implemented using Netlify Forms and is available on `contact.html`.
 
-Netlify detects the form during deployment (Forms -> `contact`). A plain static
-server cannot accept the POST, so the form shows its error state locally.
+It supports the following fields:
 
-### Email notifications
+- Full Name
+- Email Address
+- Subject
+- Message
 
-No email address, password or API key is stored in this repository. The
-recipient is configured in the Netlify UI:
+The form includes client-side validation, a honeypot field for spam prevention, and a custom success page.
 
-1. Deploy the site, then open **Forms** in the Netlify dashboard.
-2. Confirm the `contact` form is listed (if it is missing, trigger a new deploy
-   so Netlify re-runs form detection).
-3. Open the form -> **Form notifications** -> **Add notification** ->
-   **Email notification**.
-4. Enter the recipient address that should receive messages, then save.
-5. Submit the form from the live site and check both the Forms inbox and the
-   notification email.
+**Deployment requirement:** Contact form submissions are processed by Netlify Forms. The form will not send messages when the website runs through a local static server or a hosting provider that does not support Netlify Forms.
 
-## Deploy (Netlify)
+Email notifications can be configured through the Netlify dashboard under:
 
-1. Connect the repository to Netlify (no build command, publish directory `.`).
-2. No environment variables are required; the AI chat function and its API key
-   were removed.
-3. `_redirects` maps `/about`, `/projects`, `/interests`, `/contact` to the
-   matching `.html` files; direct `.html` URLs keep working too.
-4. After the first deploy, configure the email notification described above.
+`Forms → Contact → Form notifications`
+
+## Deployment
+
+This project is deployed using **Netlify**.
+
+To deploy the website:
+
+1. Connect the GitHub repository to Netlify.
+2. Set the build command to empty because the project does not require a build process.
+3. Set the publish directory to `.`.
+4. Deploy the website.
+5. Verify that Netlify detects the `contact` form.
+6. Configure email notifications through the Netlify dashboard if required.
+
+No environment variables or API keys are required.
+
+## Local Development
+
+You can run the project locally using Python's built-in HTTP server.
+
+```bash
+python -m http.server 8000
+```
+
+Then open:
+
+```text
+http://localhost:8000/index.html
+```
+
+Note that the Netlify contact form will not process submissions in a local development environment.
+
+## License
+
+This project is a personal portfolio developed to showcase my learning journey, projects, and technical skills.
