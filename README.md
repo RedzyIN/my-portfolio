@@ -6,7 +6,7 @@ This portfolio showcases my profile, technical skills, projects, achievements, i
 
 ## Live Demo
 
-**Portfolio Website:** [INSERT YOUR NETLIFY LIVE URL HERE]
+**Portfolio Website:** [https://myportfolioste.netlify.app/]
 
 ## Features
 
